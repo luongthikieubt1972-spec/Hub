@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ALPHA_Hub — Official Portal</title>
+<style>
+:root{--bg:#03050a;--s1:#0a0f1d;--s2:#141d36;--bd:rgba(99,102,241,.25);--bdb:rgba(56,189,248,.45);--p:#6366f1;--c:#06b6d4;--sky:#38bdf8;--gold:#f59e0b;--ok:#10b981;--err:#f43f5e;--txt:#f8fafc;--mut:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+code,textarea,.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+body{background:var(--bg);background-image:linear-gradient(rgba(99,102,241,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.04) 1px,transparent 1px),radial-gradient(circle at 15% 5%,rgba(99,102,241,.2),transparent 40%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.16),transparent 40%);background-size:36px 36px,36px 36px,100% 100%,100% 100%;color:var(--txt);min-height:100vh;padding-bottom:60px;line-height:1.5}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(10,15,29,.96);border-bottom:1px solid var(--bd);gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:50;backdrop-filter:blur(10px)}
+.brand{display:inline-flex;align-items:center;gap:8px;font-size:1.25rem;font-weight:800;color:#fff;text-decoration:none}
+.b-ico{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--p),var(--c));font-size:.95rem}
+.brand span{background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.live{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#6ee7b7;font-size:.76rem;font-weight:700}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:pls 1.5s infinite}
+@keyframes pls{0%,100%{opacity:1}50%{opacity:.4}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.1);font-size:.86rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--p),var(--c));cursor:pointer;user-select:none;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn-o{background:var(--s2);border:1px solid var(--bd);color:var(--txt)}
+.btn-g{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#090d16;border:none}
+.btn-d{background:rgba(244,63,94,.14);border:1px solid rgba(244,63,94,.45);color:#fda4af}
+.m-btn{width:42px;height:40px;padding:0;font-size:1.2rem;background:var(--s2);border:1px solid var(--bd)}
+.menu{display:none;background:#080c18;border-bottom:1px solid var(--bdb);padding:16px}
+.menu.show{display:block}
+.m-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:9px;margin-top:12px}
+.m-item{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 14px;border-radius:11px;background:var(--s1);border:1px solid var(--bd);color:var(--txt);text-decoration:none;font-weight:600;font-size:.9rem;cursor:pointer;text-align:left}
+.m-item.act{border-color:var(--sky);background:rgba(99,102,241,.18)}
+.m-item.lck{background:#070a14;border-color:rgba(244,63,94,.28);color:#64748b}
+.pill{font-size:.7rem;padding:2px 8px;border-radius:99px;font-weight:700;white-space:nowrap}
+.p-ok{background:rgba(16,185,129,.15);color:#6ee7b7;border:1px solid rgba(16,185,129,.3)}
+.p-lck{background:rgba(244,63,94,.15);color:#fda4af;border:1px solid rgba(244,63,94,.35)}
+.p-vip{background:rgba(245,158,11,.18);color:#fcd34d;border:1px solid rgba(245,158,11,.38)}
+.auth{display:none;max-width:400px;margin:18px auto;background:var(--s1);border:1px solid var(--bdb);border-radius:16px;padding:20px}
+.auth.show{display:block}
+.wrap{max-width:1020px;margin:0 auto;padding:18px 14px}
+.bar{display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 16px;margin-bottom:14px;border-radius:12px;background:rgba(99,102,241,.12);border:1px solid var(--bdb)}
+.hero{background:linear-gradient(145deg,#0d1428,#080c1a);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.st{background:rgba(5,8,17,.75);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px 8px;text-align:center}
+.st-n{font-size:1.15rem;font-weight:800;color:var(--sky)}
+.st-l{font-size:.74rem;color:var(--mut);margin-top:2px}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:16px}
+.card h2{font-size:1.15rem;margin-bottom:10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:.87rem}
+input,textarea,select{width:100%;padding:11px 13px;margin:6px 0 12px;background:#050812;color:var(--txt);border:1px solid var(--bd);border-radius:10px;font-size:.9rem;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--sky)}
+textarea{min-height:110px;font-size:.84rem;resize:vertical}
+.view{display:none}.view.act{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.sc{background:#070b16;border:1px solid var(--bd);border-radius:13px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.code{background:#03050a;border:1px solid rgba(255,255,255,.08);padding:9px 11px;border-radius:9px;font-size:.78rem;color:var(--sky);word-break:break-all;white-space:pre-wrap}
+.msg{display:none;background:#101b36;border-left:4px solid var(--sky);border:1px solid var(--bdb);padding:11px 14px;border-radius:10px;margin-bottom:14px;font-weight:600;font-size:.88rem}
+.edit-active [data-ed]{outline:2px dashed #f59e0b;outline-offset:3px;cursor:text}
+.admin-float{display:none;position:fixed;bottom:14px;right:14px;z-index:99;gap:8px;background:#0a0f1d;border:1px solid var(--gold);padding:8px 12px;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,.7)}
+.afk-box{background:#060a14;border:1px solid var(--bdb);border-radius:12px;padding:14px;margin-top:10px}
+.afk-timer{font-size:1.5rem;font-weight:800;color:#34d399;font-family:ui-monospace,monospace}
+.log-box{max-height:160px;overflow-y:auto;background:#03050a;border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:10px;font-size:.78rem;color:#94a3b8;margin-top:10px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <a href="#top" class="brand"><div class="b-ico">⚡</div><div><span data-ed="brandText">ALPHA</span>_Hub</div></a>
+    <div class="live" title="Chỉ tính người đang mở và tương tác trực tiếp ngay lúc này">
+      <span class="dot"></span><span><strong id="topOnline">1</strong> đang hoạt động</span>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <button type="button" class="btn" id="signBtn">Sign in</button>
+    <button type="button" class="btn m-btn" id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<nav class="menu" id="menuBox">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.08)">
+    <strong style="color:var(--sky);font-size:.82rem" data-ed="menuHeader">DANH MỤC CHỨC NĂNG</strong>
+    <button type="button" class="btn btn-o" id="closeMenu" style="padding:5px 10px;font-size:.8rem">Đóng ✕</button>
+  </div>
+  <div class="m-grid" id="menuGrid">
+    <button type="button" class="m-item act" data-v="scripts"><span>📜 All Script</span><span class="pill p-ok" id="mCnt">0</span></button>
+    <button type="button" class="m-item lck" data-v="bypass" id="navBypass"><span>🔑 Kasumi Bypass Key</span><span class="pill p-lck" id="bBadge">🔒 Phải mở khoá</span></button>
+    <button type="button" class="m-item lck" data-v="afk" id="navAfk"><span>🎮 Treo game Roblox 24/7</span><span class="pill p-lck" id="afkBadge">🔒 Phải mở khoá</span></button>
+    <button type="button" class="m-item" data-v="obf"><span>🔒 Lua Obfuscator</span><span class="pill p-ok">Sẵn sàng</span></button>
+    <button type="button" class="m-item" data-v="vip"><span>💎 Mở Khoá VIP Pass</span><span class="pill p-vip">Vĩnh viễn</span></button>
+    <a class="m-item" href="https://discord.gg/cHu4zDRts" target="_blank" rel="noopener"><span data-ed="discordLbl">💬 Discord Cộng Đồng</span><span class="pill p-ok">Tham gia</span></a>
+    <div id="customMenuSlot" style="display:contents"></div>
+    <button type="button" class="m-item" data-v="admin" id="navAdmin" style="display:none"><span>👑 Admin Panel</span><span class="pill p-vip" id="adminMailBadge">Quản trị</span></button>
+  </div>
+</nav>
+
+<section class="auth" id="authBox">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <h3 id="authTitle">Đăng nhập ALPHA_Hub</h3>
+    <button type="button" class="btn btn-o" id="closeAuth" style="padding:5px 10px">✕</button>
+  </div>
+  <input type="text" id="inUser" placeholder="Tên đăng nhập...">
+  <input type="password" id="inPass" placeholder="Mật khẩu...">
+  <button type="button" class="btn" id="doAuth" style="width:100%">Đăng nhập ngay</button>
+  <div style="margin-top:12px;text-align:center">
+    <span class="mut" id="authTxt">Chưa có tài khoản?</span>
+    <button type="button" class="btn btn-o" id="swAuth" style="padding:4px 10px;margin-left:5px;font-size:.82rem">Đăng ký</button>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="msg" id="notice"></div>
+
+  <div class="bar" id="userBar">
+    <div><span class="mut">Xin chào,</span> <strong id="uName"></strong> <span class="pill p-vip" id="uRole" style="margin-left:6px">MEMBER</span></div>
+    <button type="button" class="btn btn-d" id="outBtn" style="padding:6px 12px;font-size:.82rem">Đăng xuất</button>
+  </div>
+
+  <section class="hero">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+      <span class="pill p-ok" data-ed="portalTag">✦ OFFICIAL PORTAL</span>
+      <span class="pill p-ok" id="syncBadge">🟢 Đang hoạt động trực tiếp</span>
+    </div>
+    <div class="stats">
+      <div class="st"><div class="st-n" style="color:#34d399" id="stOnline">1</div><div class="st-l" data-ed="lblOnline">Đang hoạt động</div></div>
+      <div class="st"><div class="st-n" id="stScripts">0</div><div class="st-l" data-ed="lblScripts">Scripts hiện có</div></div>
+      <div class="st"><div class="st-n" id="stBypass">ĐANG KHÓA</div><div class="st-l" data-ed="lblBypass">Quyền VIP Pass</div></div>
+      <div class="st"><div class="st-n" id="stAcc">KHÁCH</div><div class="st-l" data-ed="lblAcc">Gói tài khoản</div></div>
+    </div>
+  </section>
+
+  <!-- ALL SCRIPT -->
+  <section class="view act" id="view-scripts">
+    <div class="card">
+      <h2>📜 <span data-ed="secScriptsTitle">All Script</span> (<span id="tCnt">0</span>)</h2>
+      <input type="text" id="qSearch" placeholder="🔍 Tìm kiếm tên script hoặc tựa game...">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+        <button type="button" class="btn" data-f="ALL">Tất cả</button>
+        <button type="button" class="btn btn-o" data-f="FREE">FREE Script</button>
+        <button type="button" class="btn btn-o" data-f="VIP">VIP Script</button>
+      </div>
+      <div class="grid" id="scGrid"></div>
+    </div>
+  </section>
+
+  <!-- KASUMI BYPASS KEY (VIP) -->
+  <section class="view" id="view-bypass">
+    <div class="card">
+      <h2 data-ed="secBypassTitle">🔑 Kasumi Bypass Key (VIP Exclusive)</h2>
+      <p class="mut" data-ed="secBypassDesc" style="margin-bottom:8px">Vượt link Get Key tự động: Linkvertise, LootLabs, Work.ink, Boost.ink, Sub2Unlock, Delta, Fluxus, Codex...</p>
+      <input type="text" id="byLink" placeholder="Dán liên kết Get Key vào đây...">
+      <button type="button" class="btn" id="runBy">⚡ Thực hiện Bypass Key</button>
+      <div id="byResBox" style="display:none;margin-top:14px">
+        <div class="code" id="byKeyOut"></div>
+        <button type="button" class="btn btn-o" id="cpBy" style="margin-top:8px">📋 Sao chép Key</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TREO GAME ROBLOX 24/7 (VIP - AN TOÀN QUA TOKEN/EXECUTOR) -->
+  <section class="view" id="view-afk">
+    <div class="card">
+      <h2 data-ed="secAfkTitle">🎮 Treo Game Roblox 24/7 (VIP Exclusive)</h2>
+      <p class="mut" style="margin-bottom:10px">Giữ kết nối nhân vật liên tục trên Executor/Cloud Phone và đồng bộ trạng thái phiên treo qua mã ghép nối an toàn (không cần mật khẩu Roblox).</p>
+
+      <label class="mut" style="font-weight:700">Tên hiển thị / Username Roblox (Công khai)</label>
+      <input type="text" id="afkUser" placeholder="Nhập Username Roblox của bạn (Ví dụ: Player123)...">
+
+      <label class="mut" style="font-weight:700">Chọn tựa game đang treo</label>
+      <select id="afkGame">
+        <option value="Blox Fruits">Blox Fruits (Auto Farm / Sea Events)</option>
+        <option value="Fisch">Fisch (Auto Fishing 24/7)</option>
+        <option value="King Legacy">King Legacy</option>
+        <option value="Anime Vanguards">Anime Vanguards</option>
+        <option value="Pet Simulator 99">Pet Simulator 99</option>
+        <option value="Game Khác">Tựa game Roblox khác</option>
+      </select>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="startAfkBtn">▶️ Bắt đầu phiên treo 24/7</button>
+        <button type="button" class="btn btn-d" id="stopAfkBtn" style="display:none">⏹️ Dừng treo</button>
+      </div>
+
+      <div class="afk-box" id="afkStatusBox" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div>
+            <span class="pill p-ok">🟢 ĐANG TREO 24/7</span>
+            <strong id="afkActiveInfo" style="margin-left:6px"></strong>
+          </div>
+          <div class="afk-timer" id="afkClock">00:00:00</div>
+        </div>
+        <div style="margin-top:8px;font-size:.82rem;color:var(--sky)">
+          Mã ghép nối phiên (Pairing Token): <code id="afkTokenOut" style="background:#03050a;padding:3px 7px;border-radius:6px"></code>
+        </div>
+        <div class="log-box" id="afkLogs"></div>
+      </div>
+
+      <h3 style="font-size:.98rem;margin:16px 0 6px;color:var(--sky)">📜 Script Anti-AFK + Auto Reconnect (Dán vào Executor)</h3>
+      <div class="code" id="afkLuaCode">-- ALPHA_Hub Anti-AFK & Auto Reconnect 24/7
+local vu = game:GetService("VirtualUser")
+game:GetService("Players").LocalPlayer.Idled:Connect(function()
+    vu:Button2Down(Vector2.new(0,0), workspace.CurrentCamera.CFrame)
+    task.wait(1)
+    vu:Button2Up(Vector2.new(0,0), workspace.CurrentCamera.CFrame)
+end)
+game:GetService("CoreGui").RobloxPromptGui.promptOverlay.ChildAdded:Connect(function(c)
+    if c.Name == "ErrorPrompt" then
+        task.wait(3)
+        game:GetService("TeleportService"):Teleport(game.PlaceId, game.Players.LocalPlayer)
+    end
+end)
+print("[ALPHA_Hub] Anti-AFK 24/7 Activated!")</div>
+      <button type="button" class="btn btn-o" id="cpAfkLua" style="margin-top:8px">📋 Sao chép Script Anti-AFK</button>
+    </div>
+  </section>
+
+  <!-- LUA OBFUSCATOR -->
+  <section class="view" id="view-obf">
+    <div class="card">
+      <h2 data-ed="secObfTitle">🔒 Lua Obfuscator — Bảo Vệ Mã Nguồn</h2>
+      <p class="mut" data-ed="secObfDesc">Chuyển đổi mã nguồn Lua gốc sang chuỗi Bytecode chống sao chép.</p>
+      <textarea id="luaIn" placeholder="-- Dán mã nguồn Lua cần mã hóa..."></textarea>
+      <button type="button" class="btn" id="runObf">Mã hóa Script ngay</button>
+      <textarea id="luaOut" readonly placeholder="-- Kết quả mã hóa hiển thị tại đây..." style="margin-top:12px"></textarea>
+      <button type="button" class="btn btn-o" id="cpObf">📋 Sao chép mã đã mã hóa</button>
+    </div>
+  </section>
+
+  <!-- MỞ KHOÁ VIP PASS -->
+  <section class="view" id="view-vip">
+    <div class="card">
+      <h2 data-ed="secVipTitle">💎 Mở Khoá VIP Pass Vĩnh Viễn</h2>
+      <p class="mut" data-ed="secVipDesc" style="margin-bottom:8px">Quyền lợi VIP Pass: Mở khóa Kasumi Bypass Key • Mở khóa Treo game Roblox 24/7 • Truy cập toàn bộ VIP Script vĩnh viễn.</p>
+      <input type="text" id="vipIn" placeholder="Nhập mã Code VIP dùng 1 lần (ví dụ: ALPHA-VIP-XXXXXX)...">
+      <button type="button" class="btn btn-g" id="doVip">Kích hoạt VIP Pass ngay</button>
+    </div>
+  </section>
+
+  <div id="customViewsSlot"></div>
+
+  <!-- ADMIN PANEL -->
+  <section class="view" id="view-admin">
+    <div class="card">
+      <h2>📬 Hộp Thư Thông Báo Phiên Treo 24/7 (<span id="mailCnt">0</span>)</h2>
+      <p class="mut" style="margin-bottom:10px">Tự động nhận thông báo khi thành viên VIP khởi chạy phiên Treo game Roblox 24/7.</p>
+      <div id="adminInboxList"></div>
+      <button type="button" class="btn btn-d" id="clearInboxBtn" style="margin-top:8px;font-size:.8rem">🗑️ Xóa tất cả thông báo</button>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ Tùy Chỉnh Giao Diện & Thêm Chức Năng Menu (Admin)</h2>
+      <p class="mut" style="margin-bottom:10px">Bật chế độ sửa trực tiếp để bấm vào bất kỳ chữ/tiêu đề nào trên web và sửa nội dung, hoặc thêm nút chức năng mới vào Menu 3 gạch.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+        <button type="button" class="btn btn-g" id="toggleEditMode">✏️ Bật chế độ sửa trực tiếp trên web</button>
+        <button type="button" class="btn btn-d" id="resetEditsBtn">↺ Khôi phục chữ gốc</button>
+      </div>
+
+      <h3 style="font-size:1rem;margin:12px 0 6px;color:var(--sky)">➕ Thêm mục chức năng mới vào Menu 3 gạch</h3>
+      <input type="text" id="cmTitle" placeholder="Tên mục Menu (Ví dụ: 🎁 Nhận Code Free, 🛠️ Executor Tải Về...)">
+      <select id="cmType">
+        <option value="page">Mở trang chức năng nội dung tùy chỉnh (HTML/Văn bản)</option>
+        <option value="link">Mở liên kết ngoài (URL)</option>
+      </select>
+      <select id="cmVip">
+        <option value="0">Ai cũng xem được (FREE)</option>
+        <option value="1">Yêu cầu VIP Pass mới mở được</option>
+      </select>
+      <textarea id="cmContent" placeholder="Nhập nội dung trang (hỗ trợ văn bản hoặc mã HTML) HOẶC dán URL nếu chọn Liên kết ngoài..."></textarea>
+      <button type="button" class="btn" id="addCustomMenuBtn">➕ Thêm vào Menu 3 gạch</button>
+      <div id="customMenuManage" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card">
+      <h2>👑 Đăng Script Mới</h2>
+      <input type="text" id="scName" placeholder="Tên Script (Ví dụ: ALPHA Hub - Blox Fruits)">
+      <select id="scTier"><option value="FREE">FREE Script</option><option value="VIP">VIP Script</option></select>
+      <textarea id="scRaw" placeholder="-- Dán mã Lua dài hoặc loadstring..."></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <span class="mut" id="lineCnt">0 dòng</span>
+        <button type="button" class="btn btn-g" id="compBtn">⚡ Rút gọn thành 1 dòng loadstring</button>
+      </div>
+      <input type="text" id="scCode" placeholder='loadstring(game:HttpGet("..."))()'>
+      <button type="button" class="btn" id="pubBtn">➕ Đăng Script lên All Script</button>
+    </div>
+
+    <div class="card">
+      <h2>🎟️ Tạo Mã Code VIP Dùng 1 Lần</h2>
+      <button type="button" class="btn btn-g" id="genCodeBtn">Tạo Code VIP mới</button>
+      <div id="codeList" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card">
+      <h2>🌐 Đồng Bộ Đám Mây Firebase Realtime (Đa Thiết Bị)</h2>
+      <p class="mut" style="margin-bottom:6px">Dán URL Firebase Realtime Database để đồng bộ số người online, Scripts, Code VIP, Menu và Hộp thư thông báo giữa tất cả người dùng.</p>
+      <input type="text" id="fbUrlIn" placeholder="https://your-project-default-rtdb.firebaseio.com">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="saveFbBtn">💾 Lưu & Đồng bộ ngay</button>
+        <button type="button" class="btn btn-o" id="pullFbBtn">🔄 Tải dữ liệu từ Cloud</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="admin-float" id="adminFloat">
+  <span style="font-size:.82rem;color:#fcd34d;font-weight:700">Đang bật Sửa Trực Tiếp</span>
+  <button type="button" class="btn btn-g" id="saveEditsBtn" style="padding:6px 12px;font-size:.8rem">💾 Lưu thay đổi</button>
+</div>
+
+<script>
+(function(){
+  var DEFAULT_FB = "";
+  var ADMINS = {
+    "bukubn0": { pass: "DinhPhuVinh", role: "ADMIN CHÍNH" },
+    "huydepzaivcl307": { pass: "12345678", role: "ADMIN PHỤ" }
+  };
+
+  var mem = {};
+  function rS(k){ try{ var v=localStorage.getItem(k); return v!==null?v:(mem[k]||null); }catch(e){ return mem[k]||null; } }
+  function wS(k,v){ mem[k]=v; try{ localStorage.setItem(k,v); }catch(e){} }
+  function dS(k){ delete mem[k]; try{ localStorage.removeItem(k); }catch(e){} }
+
+  var S = {
+    user: JSON.parse(rS("ah_user") || "null"),
+    users: JSON.parse(rS("ah_users") || "{}"),
+    scripts: JSON.parse(rS("ah_scripts") || "[]"),
+    codes: JSON.parse(rS("ah_codes") || "[]"),
+    customMenus: JSON.parse(rS("ah_cmenus") || "[]"),
+    edits: JSON.parse(rS("ah_edits") || "{}"),
+    inbox: JSON.parse(rS("ah_inbox") || "[]"),
+    afkSession: JSON.parse(rS("ah_afk") || "null"),
+    fbUrl: (rS("ah_fb") || DEFAULT_FB).replace(/\/+$/, ""),
+    filter: "ALL",
+    reg: false,
+    editMode: false
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  function msg(t){
+    var b = $("notice"); b.textContent = t; b.style.display = "block";
+    clearTimeout(window._nt); window._nt = setTimeout(function(){ b.style.display = "none"; }, 3200);
+  }
+
+  // ĐỒNG BỘ DỮ LIỆU CHUNG LÊN FIREBASE (NẾU CÓ CẤU HÌNH)
+  function pushCloudState(){
+    if(!S.fbUrl) return;
+    var payload = {
+      scripts: S.scripts,
+      codes: S.codes,
+      customMenus: S.customMenus,
+      edits: S.edits,
+      inbox: S.inbox
+    };
+    fetch(S.fbUrl + "/portal_state.json", {
+      method: "PUT",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(payload)
+    }).catch(function(){});
+  }
+
+  function pullCloudState(silent){
+    if(!S.fbUrl) return;
+    fetch(S.fbUrl + "/portal_state.json")
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(!d || typeof d !== "object") return;
+        if(Array.isArray(d.scripts)){ S.scripts = d.scripts; wS("ah_scripts", JSON.stringify(S.scripts)); }
+        if(Array.isArray(d.codes)){ S.codes = d.codes; wS("ah_codes", JSON.stringify(S.codes)); }
+        if(Array.isArray(d.customMenus)){ S.customMenus = d.customMenus; wS("ah_cmenus", JSON.stringify(S.customMenus)); }
+        if(d.edits && typeof d.edits === "object"){ S.edits = d.edits; wS("ah_edits", JSON.stringify(S.edits)); }
+        if(Array.isArray(d.inbox)){ S.inbox = d.inbox; wS("ah_inbox", JSON.stringify(S.inbox)); }
+        refreshUI();
+        if(!silent) msg("🔄 Đã đồng bộ dữ liệu mới nhất từ Firebase!");
+      }).catch(function(){});
+  }
+
+  // ĐẾM NGƯỜI ĐANG MỞ & TƯƠNG TÁC TRỰC TIẾP NGAY LÚC NÀY
+  var sid = "s_" + Math.random().toString(36).slice(2, 9);
+  var lastAct = Date.now();
+  var IDLE_LIMIT = 40000;
+
+  ["mousemove","keydown","touchstart","scroll","click"].forEach(function(ev){
+    window.addEventListener(ev, function(){ lastAct = Date.now(); }, {passive:true});
+  });
+
+  function isActivelyViewing(){
+    return document.visibilityState === "visible" && (Date.now() - lastAct < IDLE_LIMIT);
+  }
+
+  function updateOnlineBadge(n, live){
+    var c = Math.max(isActivelyViewing() ? 1 : 0, parseInt(n, 10) || 0);
+    $("topOnline").textContent = c;
+    $("stOnline").textContent = c;
+    $("syncBadge").textContent = live ? "🟢 Realtime Live" : "🟢 Đang hoạt động trực tiếp";
+  }
+
+  function removeSelfPresence(){
+    if(S.fbUrl){
+      fetch(S.fbUrl + "/active_now/" + sid + ".json", { method:"DELETE", keepalive:true }).catch(function(){});
+    }
+    var m = JSON.parse(rS("ah_active") || "{}");
+    delete m[sid];
+    wS("ah_active", JSON.stringify(m));
+  }
+
+  function heartbeat(){
+    var now = Date.now();
+    if(!isActivelyViewing()){
+      removeSelfPresence();
+      if(!S.fbUrl){
+        var m0 = JSON.parse(rS("ah_active") || "{}");
+        var cnt0 = 0;
+        for(var k0 in m0){ if(now - m0[k0] < 15000) cnt0++; else delete m0[k0]; }
+        wS("ah_active", JSON.stringify(m0));
+        updateOnlineBadge(cnt0, false);
+      }
+      return;
+    }
+
+    if(!S.fbUrl){
+      var m = JSON.parse(rS("ah_active") || "{}");
+      m[sid] = now;
+      var cnt = 0;
+      for(var k in m){ if(now - m[k] < 15000) cnt++; else delete m[k]; }
+      wS("ah_active", JSON.stringify(m));
+      updateOnlineBadge(cnt, false);
+      return;
+    }
+
+    fetch(S.fbUrl + "/active_now/" + sid + ".json", {
+      method: "PUT",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(now)
+    }).then(function(){
+      return fetch(S.fbUrl + "/active_now.json");
+    }).then(function(r){ return r.json(); }).then(function(d){
+      var cnt = 0;
+      if(d && typeof d === "object"){
+        for(var id in d){
+          if(typeof d[id] === "number" && now - d[id] < 15000) cnt++;
+          else fetch(S.fbUrl + "/active_now/" + id + ".json", {method:"DELETE"}).catch(function(){});
+        }
+      }
+      updateOnlineBadge(cnt, true);
+    }).catch(function(){ updateOnlineBadge(1, false); });
+  }
+
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "hidden") removeSelfPresence();
+    else { lastAct = Date.now(); heartbeat(); }
+  });
+  window.addEventListener("pagehide", removeSelfPresence);
+  window.addEventListener("beforeunload", removeSelfPresence);
+  window.addEventListener("storage", function(e){
+    if(e.key === "ah_active" && !S.fbUrl) heartbeat();
+    if(e.key === "ah_inbox"){ S.inbox = JSON.parse(rS("ah_inbox") || "[]"); renderInbox(); }
+  });
+  heartbeat();
+  setInterval(heartbeat, 6000);
+  if(S.fbUrl){ pullCloudState(true); setInterval(function(){ pullCloudState(true); }, 15000); }
+
+  function applySavedEdits(){
+    document.querySelectorAll("[data-ed]").forEach(function(el){
+      var key = el.getAttribute("data-ed");
+      if(S.edits[key] !== undefined) el.textContent = S.edits[key];
+    });
+  }
+
+  function isVip(){ return !!(S.user && (S.user.isVip || S.user.isAdmin)); }
+  function isAdmin(){ return !!(S.user && S.user.isAdmin); }
+
+  function switchView(v){
+    if((v === "bypass" || v === "afk") && !isVip()){ msg("🔒 Tính năng này yêu cầu mở khoá VIP Pass!"); return; }
+    if(v === "admin" && !isAdmin()){ msg("Chỉ dành cho Admin!"); return; }
+    if(v.indexOf("custom_") === 0){
+      var cm = S.customMenus.find(function(x){ return x.id === v; });
+      if(cm && cm.vip && !isVip()){ msg("🔒 Mục này yêu cầu VIP Pass!"); return; }
+    }
+    document.querySelectorAll(".view").forEach(function(el){ el.classList.remove("act"); });
+    var t = $("view-" + v); if(t) t.classList.add("act");
+    document.querySelectorAll(".m-item[data-v]").forEach(function(b){
+      b.classList.toggle("act", b.getAttribute("data-v") === v);
+    });
+    $("menuBox").classList.remove("show");
+  }
+
+  function renderCustomMenus(){
+    var slot = $("customMenuSlot"), vSlot = $("customViewsSlot"), mng = $("customMenuManage");
+    var mHtml = "", vHtml = "", aHtml = "";
+    var vip = isVip();
+    S.customMenus.forEach(function(cm){
+      var locked = cm.vip && !vip;
+      if(cm.type === "link"){
+        mHtml += '<a class="m-item '+(locked?'lck':'')+'" href="'+(locked?'#':cm.content)+'" '+(locked?'onclick="return false"':'target="_blank" rel="noopener"')+'><span>'+cm.title+'</span><span class="pill '+(locked?'p-lck':'p-ok')+'">'+(locked?'🔒 VIP':'Mở link')+'</span></a>';
+      } else {
+        mHtml += '<button type="button" class="m-item '+(locked?'lck':'')+'" data-v="'+cm.id+'"><span>'+cm.title+'</span><span class="pill '+(locked?'p-lck':'p-ok')+'">'+(locked?'🔒 VIP':'Mở')+'</span></button>';
+        vHtml += '<section class="view" id="view-'+cm.id+'"><div class="card"><h2>'+cm.title+'</h2><div>'+cm.content+'</div></div></section>';
+      }
+      aHtml += '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#050812;border:1px solid var(--bd);border-radius:9px;margin-bottom:6px"><span>'+cm.title+'</span><button type="button" class="btn btn-d" data-delcm="'+cm.id+'" style="padding:4px 10px;font-size:.78rem">Xóa</button></div>';
+    });
+    slot.innerHTML = mHtml;
+    vSlot.innerHTML = vHtml;
+    if(mng) mng.innerHTML = aHtml;
+  }
+
+  function renderScripts(){
+    var q = ($("qSearch").value || "").toLowerCase();
+    var list = S.scripts.filter(function(x){
+      return x.name.toLowerCase().indexOf(q) !== -1 && (S.filter === "ALL" || x.tier === S.filter);
+    });
+    var g = $("scGrid");
+    if(!list.length){
+      g.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;border:1px dashed var(--bd);border-radius:12px"><p class="mut">Hiện chưa có script nào (0 scripts).</p></div>';
+      return;
+    }
+    var vip = isVip(), adm = isAdmin(), h = "";
+    list.forEach(function(s, i){
+      var lck = s.tier === "VIP" && !vip;
+      h += '<div class="sc"><div><div style="display:flex;justify-content:space-between;align-items:center"><strong>'+s.name+'</strong><span class="pill '+(s.tier==="VIP"?"p-vip":"p-ok")+'">'+s.tier+'</span></div><div class="code" style="margin-top:8px">'+(lck?"🔒 Cần VIP Pass để xem Script này":s.code)+'</div></div><div style="display:flex;gap:7px">'+(lck?'<button type="button" class="btn btn-g" data-act="vip" style="flex:1">Mở khoá VIP</button>':'<button type="button" class="btn" data-act="cp" data-i="'+i+'" style="flex:1">📋 Copy Script</button>')+(adm?'<button type="button" class="btn btn-d" data-act="del" data-id="'+s.id+'">Xóa</button>':'')+'</div></div>';
+    });
+    g.innerHTML = h;
+  }
+
+  function renderCodes(){
+    var b = $("codeList"); if(!b) return;
+    if(!S.codes.length){ b.innerHTML = '<p class="mut">Chưa có Code VIP nào.</p>'; return; }
+    b.innerHTML = S.codes.map(function(c){
+      return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#050812;border:1px solid var(--bd);border-radius:9px;margin-bottom:6px"><code style="color:var(--sky)">'+c.code+'</code><span class="pill '+(c.used?"p-lck":"p-ok")+'">'+(c.used?"Đã dùng":"Còn hiệu lực")+'</span></div>';
+    }).join("");
+  }
+
+  function renderInbox(){
+    var box = $("adminInboxList"), cnt = $("mailCnt"), badge = $("adminMailBadge");
+    if(cnt) cnt.textContent = S.inbox.length;
+    if(badge) badge.textContent = S.inbox.length ? ("📬 " + S.inbox.length + " thư") : "Quản trị";
+    if(!box) return;
+    if(!S.inbox.length){
+      box.innerHTML = '<p class="mut">Chưa có thông báo phiên treo nào.</p>';
+      return;
+    }
+    box.innerHTML = S.inbox.map(function(item){
+      return '<div style="padding:10px 12px;background:#050812;border:1px solid var(--bdb);border-radius:10px;margin-bottom:8px">'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">'
+        + '<strong style="color:var(--sky)">🎮 ' + item.robloxUser + ' (' + item.game + ')</strong>'
+        + '<span class="pill p-ok">' + item.time + '</span></div>'
+        + '<div class="mut" style="font-size:.8rem;margin-top:4px">Tài khoản Web: <strong>' + item.webUser + '</strong> • Token: <code>' + item.token + '</code></div>'
+        + '</div>';
+    }).join("");
+  }
+
+  function refreshUI(){
+    var vip = isVip(), adm = isAdmin();
+    if(S.user){
+      $("userBar").style.display = "flex";
+      $("uName").textContent = S.user.username;
+      $("uRole").textContent = S.user.role;
+      $("signBtn").textContent = "👤 " + S.user.username;
+      $("stAcc").textContent = S.user.role;
+    } else {
+      $("userBar").style.display = "none";
+      $("signBtn").textContent = "Sign in";
+      $("stAcc").textContent = "KHÁCH";
+    }
+    $("navBypass").classList.toggle("lck", !vip);
+    $("bBadge").className = "pill " + (vip ? "p-ok" : "p-lck");
+    $("bBadge").textContent = vip ? "Đã mở khoá" : "🔒 Phải mở khoá";
+
+    $("navAfk").classList.toggle("lck", !vip);
+    $("afkBadge").className = "pill " + (vip ? "p-ok" : "p-lck");
+    $("afkBadge").textContent = vip ? "Đã mở khoá" : "🔒 Phải mở khoá";
+
+    $("stBypass").textContent = vip ? "ĐÃ MỞ KHOÁ" : "ĐANG KHÓA";
+    $("navAdmin").style.display = adm ? "flex" : "none";
+    if(!adm && S.editMode) toggleDirectEdit(false);
+    if($("fbUrlIn")) $("fbUrlIn").value = S.fbUrl;
+    $("stScripts").textContent = S.scripts.length;
+    $("tCnt").textContent = S.scripts.length;
+    $("mCnt").textContent = S.scripts.length;
+    renderCustomMenus();
+    renderScripts();
+    renderCodes();
+    renderInbox();
+    renderAfkState();
+    applySavedEdits();
+  }
+
+  // TREO GAME ROBLOX 24/7 (CHỈ DÀNH CHO VIP PASS)
+  var afkTick = null;
+  function fmtDur(sec){
+    var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+    return [h,m,s].map(function(v){ return v<10?"0"+v:v; }).join(":");
+  }
+
+  function appendAfkLog(line){
+    var box = $("afkLogs"); if(!box) return;
+    var t = new Date().toLocaleTimeString("vi-VN");
+    box.innerHTML = '<div>['+t+'] '+line+'</div>' + box.innerHTML;
+  }
+
+  function renderAfkState(){
+    clearInterval(afkTick);
+    if(!S.afkSession || !isVip()){
+      $("afkStatusBox").style.display = "none";
+      $("startAfkBtn").style.display = "inline-flex";
+      $("stopAfkBtn").style.display = "none";
+      return;
+    }
+    $("afkStatusBox").style.display = "block";
+    $("startAfkBtn").style.display = "none";
+    $("stopAfkBtn").style.display = "inline-flex";
+    $("afkUser").value = S.afkSession.robloxUser;
+    $("afkGame").value = S.afkSession.game;
+    $("afkActiveInfo").textContent = S.afkSession.robloxUser + " — " + S.afkSession.game;
+    $("afkTokenOut").textContent = S.afkSession.token;
+    var updateClock = function(){
+      var elapsed = Math.max(0, Math.floor((Date.now() - S.afkSession.startedAt)/1000));
+      $("afkClock").textContent = fmtDur(elapsed);
+    };
+    updateClock();
+    afkTick = setInterval(updateClock, 1000);
+  }
+
+  $("startAfkBtn").onclick = function(){
+    if(!isVip()){ msg("🔒 Tính năng Treo game 24/7 yêu cầu VIP Pass!"); return; }
+    var rUser = $("afkUser").value.trim();
+    var rGame = $("afkGame").value;
+    if(!rUser){ msg("Vui lòng nhập Username Roblox công khai để bắt đầu treo!"); return; }
+    var token = "ALPHA-AFK-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    S.afkSession = {
+      robloxUser: rUser,
+      game: rGame,
+      token: token,
+      startedAt: Date.now()
+    };
+    wS("ah_afk", JSON.stringify(S.afkSession));
+
+    // Gửi thông báo vào hộp thư Admin
+    S.inbox.unshift({
+      id: Date.now(),
+      webUser: S.user ? S.user.username : "VIP_User",
+      robloxUser: rUser,
+      game: rGame,
+      token: token,
+      time: new Date().toLocaleString("vi-VN")
+    });
+    if(S.inbox.length > 50) S.inbox.length = 50;
+    wS("ah_inbox", JSON.stringify(S.inbox));
+    pushCloudState();
+
+    renderAfkState();
+    renderInbox();
+    appendAfkLog("Khởi chạy phiên treo 24/7 cho " + rUser + " (" + rGame + ") — Token: " + token);
+    msg("✅ Đã bật phiên Treo game 24/7 và gửi thông báo tới Admin!");
+  };
+
+  $("stopAfkBtn").onclick = function(){
+    S.afkSession = null;
+    dS("ah_afk");
+    renderAfkState();
+    msg("⏹️ Đã dừng phiên treo game.");
+  };
+
+  $("cpAfkLua").onclick = function(){
+    if(navigator.clipboard) navigator.clipboard.writeText($("afkLuaCode").textContent);
+    msg("📋 Đã sao chép Script Anti-AFK 24/7!");
+  };
+
+  $("clearInboxBtn").onclick = function(){
+    if(!isAdmin()) return;
+    S.inbox = [];
+    wS("ah_inbox", "[]");
+    pushCloudState();
+    renderInbox();
+    msg("🗑️ Đã xóa sạch hộp thư thông báo.");
+  };
+
+  // CHẾ ĐỘ SỬA TRỰC TIẾP BẤT KỲ NỘI DUNG NÀO TRÊN WEB (ADMIN)
+  function toggleDirectEdit(force){
+    S.editMode = typeof force === "boolean" ? force : !S.editMode;
+    document.body.classList.toggle("edit-active", S.editMode);
+    $("adminFloat").style.display = S.editMode ? "flex" : "none";
+    document.querySelectorAll("[data-ed]").forEach(function(el){
+      el.contentEditable = S.editMode ? "true" : "false";
+    });
+    if(S.editMode) msg("✏️ Bấm vào bất kỳ chữ/tiêu đề nào có viền vàng để sửa, sau đó bấm Lưu thay đổi.");
+  }
+
+  $("toggleEditMode").onclick = function(){ if(isAdmin()) toggleDirectEdit(); };
+  $("saveEditsBtn").onclick = function(){
+    document.querySelectorAll("[data-ed]").forEach(function(el){
+      S.edits[el.getAttribute("data-ed")] = el.textContent.trim();
+    });
+    wS("ah_edits", JSON.stringify(S.edits));
+    pushCloudState();
+    toggleDirectEdit(false);
+    msg("💾 Đã lưu toàn bộ nội dung chỉnh sửa trên trang web!");
+  };
+  $("resetEditsBtn").onclick = function(){
+    S.edits = {};
+    dS("ah_edits");
+    pushCloudState();
+    location.reload();
+  };
+
+  // THÊM CHỨC NĂNG MỚI VÀO MENU 3 GẠCH
+  $("addCustomMenuBtn").onclick = function(){
+    if(!isAdmin()) return;
+    var title = $("cmTitle").value.trim();
+    var type = $("cmType").value;
+    var vip = $("cmVip").value === "1";
+    var content = $("cmContent").value.trim();
+    if(!title || !content){ msg("Vui lòng nhập tên mục và nội dung/đường dẫn!"); return; }
+    S.customMenus.push({ id: "custom_" + Date.now(), title: title, type: type, vip: vip, content: content });
+    wS("ah_cmenus", JSON.stringify(S.customMenus));
+    pushCloudState();
+    $("cmTitle").value = ""; $("cmContent").value = "";
+    refreshUI();
+    msg("✅ Đã thêm chức năng mới vào Menu 3 gạch!");
+  };
+
+  $("customMenuManage").onclick = function(e){
+    var id = e.target.getAttribute("data-delcm");
+    if(!id) return;
+    S.customMenus = S.customMenus.filter(function(x){ return x.id !== id; });
+    wS("ah_cmenus", JSON.stringify(S.customMenus));
+    pushCloudState();
+    refreshUI();
+    msg("Đã xóa mục khỏi Menu.");
+  };
+
+  // SỰ KIỆN MENU & ĐIỀU HƯỚNG
+  $("menuBtn").onclick = function(){ $("menuBox").classList.toggle("show"); $("authBox").classList.remove("show"); };
+  $("closeMenu").onclick = function(){ $("menuBox").classList.remove("show"); };
+  $("menuGrid").onclick = function(e){
+    var b = e.target.closest("[data-v]");
+    if(b) switchView(b.getAttribute("data-v"));
+  };
+
+  // ĐĂNG NHẬP / ĐĂNG KÝ
+  $("signBtn").onclick = function(){
+    if(S.user){ msg("Đang đăng nhập: " + S.user.username); return; }
+    $("authBox").classList.toggle("show"); $("menuBox").classList.remove("show");
+  };
+  $("closeAuth").onclick = function(){ $("authBox").classList.remove("show"); };
+  $("swAuth").onclick = function(){
+    S.reg = !S.reg;
+    $("authTitle").textContent = S.reg ? "Đăng ký tài khoản" : "Đăng nhập ALPHA_Hub";
+    $("doAuth").textContent = S.reg ? "Tạo tài khoản" : "Đăng nhập ngay";
+    $("authTxt").textContent = S.reg ? "Đã có tài khoản?" : "Chưa có tài khoản?";
+    $("swAuth").textContent = S.reg ? "Đăng nhập" : "Đăng ký";
+  };
+  $("doAuth").onclick = function(){
+    var u = $("inUser").value.trim(), p = $("inPass").value.trim();
+    if(!u || !p){ msg("Nhập đủ tên đăng nhập và mật khẩu!"); return; }
+    if(ADMINS[u]){
+      if(ADMINS[u].pass !== p){ msg("Sai mật khẩu Admin!"); return; }
+      S.user = { username: u, role: ADMINS[u].role, isAdmin: true, isVip: true };
+    } else if(S.reg){
+      if(S.users[u]){ msg("Tên đăng nhập đã tồn tại!"); return; }
+      S.users[u] = { pass: p, isVip: false };
+      wS("ah_users", JSON.stringify(S.users));
+      S.user = { username: u, role: "MEMBER", isAdmin: false, isVip: false };
+    } else {
+      if(!S.users[u] || S.users[u].pass !== p){ msg("Sai tài khoản hoặc mật khẩu!"); return; }
+      var v = !!S.users[u].isVip;
+      S.user = { username: u, role: v ? "VIP PASS" : "MEMBER", isAdmin: false, isVip: v };
+    }
+    wS("ah_user", JSON.stringify(S.user));
+    $("inUser").value = ""; $("inPass").value = "";
+    $("authBox").classList.remove("show");
+    refreshUI();
+    msg("Đăng nhập thành công: " + S.user.username);
+    if(S.user.isAdmin) switchView("admin");
+  };
+  $("outBtn").onclick = function(){
+    S.user = null; dS("ah_user"); refreshUI(); switchView("scripts"); msg("Đã đăng xuất.");
+  };
+
+  // SCRIPT, BYPASS, OBFUSCATOR, VIP
+  $("qSearch").oninput = renderScripts;
+  document.querySelectorAll("[data-f]").forEach(function(b){
+    b.onclick = function(){
+      S.filter = b.getAttribute("data-f");
+      document.querySelectorAll("[data-f]").forEach(function(x){ x.className = x === b ? "btn" : "btn btn-o"; });
+      renderScripts();
+    };
+  });
+  $("scGrid").onclick = function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    var a = b.getAttribute("data-act");
+    if(a === "vip") switchView("vip");
+    else if(a === "cp"){
+      var s = S.scripts[parseInt(b.getAttribute("data-i"),10)];
+      if(s && navigator.clipboard) navigator.clipboard.writeText(s.code);
+      msg("Đã sao chép Script!");
+    } else if(a === "del"){
+      var id = parseInt(b.getAttribute("data-id"),10);
+      S.scripts = S.scripts.filter(function(x){ return x.id !== id; });
+      wS("ah_scripts", JSON.stringify(S.scripts));
+      pushCloudState();
+      refreshUI(); msg("Đã xóa Script.");
+    }
+  };
+  $("runBy").onclick = function(){
+    if(!isVip()){ msg("🔒 Phải mở khoá VIP Pass!"); return; }
+    var u = $("byLink").value.trim(); if(!u){ msg("Dán link Get Key!"); return; }
+    var h = 0; for(var i=0;i<u.length;i++){ h=((h<<5)-h)+u.charCodeAt(i); h|=0; }
+    $("byKeyOut").textContent = "KASUMI_" + Math.abs(h).toString(16).toUpperCase() + "_" + Date.now().toString(36).toUpperCase();
+    $("byResBox").style.display = "block"; msg("Bypass thành công!");
+  };
+  $("cpBy").onclick = function(){ if(navigator.clipboard) navigator.clipboard.writeText($("byKeyOut").textContent); msg("Đã sao chép Key!"); };
+  $("runObf").onclick = function(){
+    var r = $("luaIn").value; if(!r.trim()){ msg("Dán mã Lua!"); return; }
+    var o = []; for(var i=0;i<r.length;i++) o.push("\\"+r.charCodeAt(i));
+    $("luaOut").value = '-- Protected by ALPHA_Hub\nloadstring("'+o.join("")+'")()';
+    msg("Đã mã hóa Script!");
+  };
+  $("cpObf").onclick = function(){ if(navigator.clipboard) navigator.clipboard.writeText($("luaOut").value); msg("Đã sao chép!"); };
+  $("doVip").onclick = function(){
+    if(!S.user){ $("authBox").classList.add("show"); msg("Đăng nhập trước khi nhập Code VIP!"); return; }
+    var c = $("vipIn").value.trim().toUpperCase();
+    var f = S.codes.find(function(x){ return x.code === c && !x.used; });
+    if(!f){ msg("Code VIP không hợp lệ hoặc đã dùng!"); return; }
+    f.used = true; wS("ah_codes", JSON.stringify(S.codes));
+    pushCloudState();
+    S.user.isVip = true; if(!S.user.isAdmin) S.user.role = "VIP PASS";
+    if(S.users[S.user.username]){ S.users[S.user.username].isVip = true; wS("ah_users", JSON.stringify(S.users)); }
+    wS("ah_user", JSON.stringify(S.user));
+    $("vipIn").value = ""; refreshUI();
+    msg("🎉 Mở khoá VIP Pass vĩnh viễn thành công!");
+  };
+  $("scRaw").oninput = function(){
+    var v = this.value; $("lineCnt").textContent = (v ? v.split(/\r\n|\r|\n/).length : 0) + " dòng";
+  };
+  $("compBtn").onclick = function(){
+    if(!$("scRaw").value.trim()){ msg("Dán mã Lua trước!"); return; }
+    var id = "alpha_" + Math.random().toString(36).slice(2, 10);
+    $("scCode").value = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/ALPHA-Hub/scripts/main/'+id+'.lua"))()';
+    msg("Đã rút gọn thành 1 dòng loadstring!");
+  };
+  $("pubBtn").onclick = function(){
+    if(!isAdmin()) return;
+    var n = $("scName").value.trim(), t = $("scTier").value, c = $("scCode").value.trim() || $("scRaw").value.trim();
+    if(!n || !c){ msg("Nhập đủ tên và mã Script!"); return; }
+    S.scripts.unshift({ id: Date.now(), name: n, tier: t, code: c });
+    wS("ah_scripts", JSON.stringify(S.scripts));
+    pushCloudState();
+    $("scName").value = ""; $("scRaw").value = ""; $("scCode").value = ""; $("lineCnt").textContent = "0 dòng";
+    refreshUI(); msg("Đã đăng Script!");
+  };
+  $("genCodeBtn").onclick = function(){
+    var c = "ALPHA-VIP-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    S.codes.unshift({ code: c, used: false });
+    wS("ah_codes", JSON.stringify(S.codes));
+    pushCloudState();
+    renderCodes(); msg("Đã tạo Code VIP: " + c);
+  };
+  $("saveFbBtn").onclick = function(){
+    S.fbUrl = $("fbUrlIn").value.trim().replace(/\/+$/, "");
+    wS("ah_fb", S.fbUrl); heartbeat();
+    if(S.fbUrl) pushCloudState();
+    msg(S.fbUrl ? "Đã lưu & đồng bộ lên Firebase!" : "Đã tắt Firebase.");
+  };
+  $("pullFbBtn").onclick = function(){
+    if(!S.fbUrl){ msg("Nhập URL Firebase trước!"); return; }
+    pullCloudState(false);
+  };
+
+  refreshUI();
+})();
+</script>
+</body>
+</html>
